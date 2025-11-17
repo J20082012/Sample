@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>Manage Reviews</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head><body class="p-4">
+<h2>Manage Reviews</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>User</th><th>Product</th><th>Rating</th><th>Content</th><th></th></tr></thead>
+  <tbody>
+    <tr th:each="r : ${reviews}">
+      <td th:text="${r.id}"></td>
+      <td th:text="${r.user != null ? r.user.username : 'Anon'}"></td>
+      <td th:text="${r.product != null ? r.product.name : '-'}"></td>
+      <td th:text="${r.rating}"></td>
+      <td th:text="${r.content}"></td>
+      <td>
+        <form th:action="@{/admin/reviews/delete/{id}(id=${r.id})}" method="post">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<a href="/admin/dashboard" class="btn btn-link">Back</a>
+</body></html>

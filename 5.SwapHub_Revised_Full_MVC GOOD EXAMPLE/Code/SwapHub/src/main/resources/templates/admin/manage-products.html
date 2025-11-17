@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>Manage Products</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head><body class="p-4">
+<h2>Manage Products</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Price</th></tr></thead>
+  <tbody>
+    <tr th:each="p : ${products}">
+      <td th:text="${p.id}"></td>
+      <td th:text="${p.name}"></td>
+      <td th:text="${p.price}"></td>
+    </tr>
+  </tbody>
+</table>
+<a href="/admin/dashboard" class="btn btn-link">Back</a>
+</body></html>

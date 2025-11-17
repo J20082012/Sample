@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><title>Admin Dashboard</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head><body class="p-4">
+<h2>Admin Dashboard</h2>
+<p>Users: <span th:text="${userCount}"></span></p>
+<p>Products: <span th:text="${productCount}"></span></p>
+<p>Reviews: <span th:text="${reviewCount}"></span></p>
+<a href="/admin/users" class="btn btn-outline-secondary">Manage Users</a>
+<a href="/admin/products" class="btn btn-outline-secondary">Manage Products</a>
+<a href="/admin/reviews" class="btn btn-outline-secondary">Manage Reviews</a>
+<a href="/admin/logout" class="btn btn-link">Logout</a>
+</body></html>
